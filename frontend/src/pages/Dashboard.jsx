@@ -9,7 +9,7 @@ import { Contador } from './Painel.jsx';
 import { duracao } from '../util.js';
 
 // Uma série por gráfico: cor principal, marcas finas, grade discreta, dica ao passar o mouse.
-const COR = '#075930';
+const COR = '#590707';
 const GRADE = '#e4e9e6';
 const EIXO = { fontSize: 12, fill: '#55625a' };
 
@@ -54,7 +54,7 @@ function Grafico({ titulo, subtitulo, vazio, altura = 280, children, tabela, ind
           </button>
         )}
       </div>
-      {vazio ? <Vazio icone="📉" titulo="Sem dados no período" /> : verTabela ? (
+      {vazio ? <Vazio icone="queda" titulo="Sem dados no período" /> : verTabela ? (
         <div className="max-h-[280px] overflow-y-auto">
           <table className="w-full text-sm">
             <thead><tr className="border-b border-borda text-left text-texto-suave">{tabela.colunas.map((c) => <th key={c} className="py-1.5 font-medium">{c}</th>)}</tr></thead>
@@ -79,7 +79,7 @@ function BarrasHorizontais({ dados, chave, valor, formatar, unidade, width, heig
       <XAxis type="number" dataKey={valor} allowDecimals={false} tick={EIXO} axisLine={false} tickLine={false}
         tickFormatter={formatar} />
       <YAxis type="category" dataKey={chave} width={150} tick={EIXO} axisLine={false} tickLine={false} />
-      <Tooltip cursor={{ fill: '#07593010' }} content={<DicaGrafico formatar={formatar} unidade={unidade} />} />
+      <Tooltip cursor={{ fill: '#59070710' }} content={<DicaGrafico formatar={formatar} unidade={unidade} />} />
       <Bar dataKey={valor} fill={COR} radius={[0, 4, 4, 0]} maxBarSize={22} animationDuration={900} animationEasing="ease-out" />
     </BarChart>
   );
@@ -107,7 +107,7 @@ export default function Dashboard() {
 
   if (!dados) return erro ? <Erro>{erro}</Erro> : <Carregando />;
   const { contagens: c, resumo: r } = dados;
-  const porCategoria = dados.por_categoria.map((d) => ({ ...d, nome: `${categoria(d.categoria).icone} ${categoria(d.categoria).nome}` }));
+  const porCategoria = dados.por_categoria.map((d) => ({ ...d, nome: categoria(d.categoria).nome }));
   const tempoTecnico = dados.por_tecnico.filter((t) => t.tempo_medio_min !== null);
 
   return (

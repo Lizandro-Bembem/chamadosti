@@ -3,6 +3,7 @@ import { api } from '../api.js';
 import { useApp } from '../contexto.jsx';
 import { Cabecalho, Campo, Carregando, Erro, Modal, Vazio } from '../components/ui.jsx';
 import { useInclinar } from '../components/animacao.jsx';
+import Icone, { IconeCategoria } from '../components/Icone.jsx';
 
 function FormArtigo({ inicial, onSalvo, onCancelar }) {
   const { catalogo } = useApp();
@@ -34,7 +35,7 @@ function FormArtigo({ inicial, onSalvo, onCancelar }) {
       <Erro>{erro}</Erro>
       <Campo rotulo="Categoria">
         <select className="campo" value={form.categoria} onChange={(e) => setForm({ ...form, categoria: e.target.value })}>
-          {catalogo.categorias.map((c) => <option key={c.id} value={c.id}>{c.icone} {c.nome}</option>)}
+          {catalogo.categorias.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
         </select>
       </Campo>
       <Campo rotulo="Título">
@@ -89,31 +90,31 @@ export default function BaseConhecimento() {
         </button>
         {catalogo.categorias.filter((c) => artigos?.some((a) => a.categoria === c.id)).map((c) => (
           <button key={c.id} type="button" onClick={() => setFiltro(c.id)}
-            className={`rounded-full px-3 py-1.5 text-sm font-semibold ${filtro === c.id ? 'bg-primaria text-fundo' : 'bg-fundo text-texto-suave ring-1 ring-borda hover:text-texto'}`}>
-            {c.icone} {c.nome}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold ${filtro === c.id ? 'bg-primaria text-fundo' : 'bg-fundo text-texto-suave ring-1 ring-borda hover:text-texto'}`}>
+            <IconeCategoria id={c.id} className="size-4" /> {c.nome}
           </button>
         ))}
       </div>
 
       <Erro>{erro}</Erro>
       {!artigos && <Carregando />}
-      {artigos && visiveis.length === 0 && <div className="cartao"><Vazio icone="📚" titulo="Nenhum artigo cadastrado" /></div>}
+      {artigos && visiveis.length === 0 && <div className="cartao"><Vazio icone="livro" titulo="Nenhum artigo cadastrado" /></div>}
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {visiveis.map((a, i) => {
           const cat = categoria(a.categoria);
           return (
             <article key={a.id} style={{ '--i': i }} {...inclinar} className="cartao escalonado inclinar flex flex-col overflow-hidden">
-              <div className="flex items-center gap-2 bg-destaque-claro px-4 py-2.5">
-                <span aria-hidden>{cat.icone}</span>
-                <span className="text-sm font-bold text-destaque-escuro">{cat.nome}</span>
+              <div className="flex items-center gap-2 border-b border-borda bg-superficie px-4 py-2.5 text-texto">
+                <IconeCategoria id={a.categoria} className="size-4" />
+                <span className="text-sm font-bold">{cat.nome}</span>
               </div>
               <div className="flex-1 p-4">
                 <h2 className="mb-3 font-bold">{a.titulo}</h2>
                 <ul className="space-y-2">
                   {a.passos.map((p, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm">
-                      <span className="mt-0.5 font-bold text-primaria" aria-hidden>✔</span>{p}
+                      <Icone nome="check" className="mt-0.5 size-4 text-texto-suave" forca={2.25} />{p}
                     </li>
                   ))}
                 </ul>

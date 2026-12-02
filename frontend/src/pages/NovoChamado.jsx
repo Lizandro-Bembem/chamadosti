@@ -5,6 +5,7 @@ import { useApp } from '../contexto.jsx';
 import { Cabecalho, Campo, Erro } from '../components/ui.jsx';
 import { duracao } from '../util.js';
 import { CheckAnimado, useInclinar } from '../components/animacao.jsx';
+import Icone, { IconeCategoria } from '../components/Icone.jsx';
 
 const ETAPAS = ['Problema', 'Assistente', 'Dados do chamado'];
 
@@ -15,7 +16,7 @@ function Etapas({ atual }) {
         <li key={nome} className="flex items-center gap-2">
           <span className={`grid size-7 place-items-center rounded-full text-xs font-bold ${
             i < atual ? 'bg-primaria text-fundo' : i === atual ? 'bg-destaque text-white' : 'bg-borda text-texto-suave'}`}>
-            {i < atual ? '✓' : i + 1}
+            {i < atual ? <Icone nome="check" className="size-3.5" forca={2.5} /> : i + 1}
           </span>
           <span className={`hidden sm:inline ${i === atual ? 'font-semibold' : 'text-texto-suave'}`}>{nome}</span>
           {i < ETAPAS.length - 1 && <span className="mx-1 h-px w-6 bg-borda sm:w-10" />}
@@ -37,7 +38,9 @@ function EscolherProblema({ onEscolher }) {
         {catalogo.categorias.map((c, i) => (
           <button key={c.id} type="button" onClick={() => onEscolher(c)} style={{ '--i': i }} {...inclinar}
             className="escalonado inclinar group flex flex-col items-center gap-2 rounded-xl border-2 border-borda bg-fundo px-3 py-5 text-center hover:border-destaque hover:bg-destaque-claro/40">
-            <span className="text-3xl transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-6" aria-hidden>{c.icone}</span>
+            <span className="grid size-12 place-items-center rounded-xl bg-superficie text-texto ring-1 ring-borda transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+              <IconeCategoria id={c.id} className="size-6" />
+            </span>
             <span className="text-sm font-semibold">{c.nome}</span>
           </button>
         ))}
@@ -92,9 +95,11 @@ function Assistente({ categoria, onConcluir, onVoltar }) {
   return (
     <section className="cartao p-5">
       <div className="mb-5 flex items-start gap-3">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primaria text-xl" aria-hidden>🤖</span>
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-texto text-fundo">
+          <Icone nome="robo" className="size-6" />
+        </span>
         <div>
-          <h2 className="text-lg font-bold">Assistente inteligente · {categoria.icone} {categoria.nome}</h2>
+          <h2 className="text-lg font-bold">Assistente inteligente · {categoria.nome}</h2>
           <p className="text-sm text-texto-suave">Responda rapidinho: talvez dê para resolver agora, sem esperar a TI.</p>
         </div>
       </div>
@@ -124,7 +129,7 @@ function Assistente({ categoria, onConcluir, onVoltar }) {
         <div className="mt-5">
           {resultado.solucao ? (
             <div className="brilho animate-surgir rounded-xl border-2 border-destaque bg-destaque-claro p-5">
-              <p className="text-sm font-bold tracking-wide text-destaque-escuro uppercase">💡 Tente isto antes de abrir o chamado</p>
+              <p className="flex items-center gap-2 text-sm font-bold tracking-wide text-destaque-escuro uppercase"><Icone nome="lampada" className="size-4" forca={2} /> Tente isto antes de abrir o chamado</p>
               <p className="mt-2 text-base">{resultado.solucao}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <button type="button" className="btn-primario" onClick={() => setResolvido(true)}>Resolveu! Não preciso de chamado</button>
@@ -139,7 +144,7 @@ function Assistente({ categoria, onConcluir, onVoltar }) {
               <p className="mt-2">{resultado.diagnostico}</p>
               <p className="mt-1 text-sm text-texto-suave">Esse diagnóstico vai junto com o chamado para agilizar o atendimento.</p>
               <button type="button" className="btn-destaque mt-4" onClick={() => onConcluir(respostas, resultado, false)}>
-                Continuar para abrir o chamado →
+                Continuar para abrir o chamado <Icone nome="setaDireita" className="size-4" forca={2} />
               </button>
             </div>
           )}
@@ -147,7 +152,7 @@ function Assistente({ categoria, onConcluir, onVoltar }) {
       )}
 
       <div className="mt-5 flex justify-between border-t border-borda pt-4">
-        <button type="button" className="btn-secundario" onClick={onVoltar}>← Trocar problema</button>
+        <button type="button" className="btn-secundario" onClick={onVoltar}><Icone nome="setaEsquerda" className="size-4" forca={2} /> Trocar problema</button>
         {!completo && (
           <button type="button" className="text-sm font-semibold text-texto-suave hover:text-primaria" onClick={() => onConcluir(respostas, null, false)}>
             Pular assistente
@@ -166,7 +171,7 @@ function EquipamentoInfo({ equipamento: e }) {
   ];
   return (
     <div className="animate-surgir rounded-xl border border-primaria/25 bg-primaria-clara/60 p-4">
-      <p className="mb-2 text-sm font-bold text-primaria">💻 Equipamento encontrado · {e.patrimonio}</p>
+      <p className="mb-2 flex items-center gap-2 text-sm font-bold text-primaria"><Icone nome="monitor" className="size-4" forca={2} /> Equipamento encontrado · {e.patrimonio}</p>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm sm:grid-cols-4">
         {itens.map(([k, v]) => (
           <div key={k}><dt className="text-xs text-texto-suave">{k}</dt><dd className="font-medium break-all">{v || '—'}</dd></div>
@@ -263,7 +268,7 @@ function FormularioChamado({ categoria, assistente, onTrocar }) {
     <form onSubmit={enviar} className="cartao space-y-5 p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-xl bg-primaria-clara text-2xl" aria-hidden>{categoria.icone}</span>
+          <span className="grid size-11 place-items-center rounded-xl bg-superficie text-texto ring-1 ring-borda"><IconeCategoria id={categoria.id} className="size-6" /></span>
           <div>
             <p className="text-xs text-texto-suave">Categoria</p>
             <p className="font-bold">{categoria.nome}</p>
@@ -274,7 +279,7 @@ function FormularioChamado({ categoria, assistente, onTrocar }) {
 
       {assistente.resultado?.diagnostico && (
         <div className="rounded-lg bg-superficie px-4 py-3 text-sm">
-          <span className="font-semibold">🤖 Diagnóstico do assistente:</span> {assistente.resultado.diagnostico}
+          <span className="inline-flex items-center gap-1.5 font-semibold"><Icone nome="robo" className="size-4" /> Diagnóstico do assistente:</span> {assistente.resultado.diagnostico}
         </div>
       )}
 
@@ -326,7 +331,7 @@ function FormularioChamado({ categoria, assistente, onTrocar }) {
         <span className="rotulo">Anexar imagem</span>
         <div className="flex flex-wrap items-center gap-3">
           <label className="btn-secundario cursor-pointer">
-            📎 {anexo ? 'Trocar imagem' : 'Escolher imagem'}
+            <Icone nome="clipe" className="size-4" /> {anexo ? 'Trocar imagem' : 'Escolher imagem'}
             <input type="file" accept="image/png,image/jpeg,image/gif,image/webp" className="sr-only" onChange={escolherAnexo} />
           </label>
           {anexo && (

@@ -5,6 +5,7 @@ import { useApp } from '../contexto.jsx';
 import ChamadoLinha from '../components/ChamadoLinha.jsx';
 import { Cabecalho, Carregando, Erro, Vazio } from '../components/ui.jsx';
 import { useContagem, useInclinar } from '../components/animacao.jsx';
+import Icone from '../components/Icone.jsx';
 
 export function Contador({ rotulo, valor: valorFinal, destaque = false, alerta = false, para, indice = 0 }) {
   const valor = useContagem(valorFinal);
@@ -22,14 +23,16 @@ export function Contador({ rotulo, valor: valorFinal, destaque = false, alerta =
   return para ? <Link to={para} {...props}>{conteudo}</Link> : <div {...props}>{conteudo}</div>;
 }
 
-function Lista({ titulo, itens, vazio, acao }) {
+function Lista({ titulo, icone, itens, vazio, acao }) {
   return (
     <section className="cartao overflow-hidden">
       <div className="flex items-center justify-between border-b border-borda px-4 py-3">
-        <h2 className="text-sm font-bold tracking-wide text-primaria uppercase">{titulo}</h2>
+        <h2 className="flex items-center gap-2 text-sm font-bold tracking-wide text-primaria uppercase">
+          {icone && <Icone nome={icone} className="size-4" forca={2} />}{titulo}
+        </h2>
         <span className="rounded-full bg-superficie px-2 py-0.5 text-xs font-semibold text-texto-suave">{itens.length}</span>
       </div>
-      {itens.length === 0 ? <Vazio icone="✨" titulo={vazio} /> : (
+      {itens.length === 0 ? <Vazio icone="checkCirculo" titulo={vazio} /> : (
         <ul className="@container">{itens.map((c, i) => <ChamadoLinha key={c.id} chamado={c} indice={i} acao={acao?.(c)} />)}</ul>
       )}
     </section>
@@ -99,7 +102,7 @@ export default function Painel() {
 
       {dados.sla_em_risco.length > 0 && (
         <div className="mt-5">
-          <Lista titulo="⏰ SLA vencido ou vencendo na próxima hora" itens={dados.sla_em_risco} vazio="" />
+          <Lista titulo="SLA vencido ou vencendo na próxima hora" icone="relogio" itens={dados.sla_em_risco} vazio="" />
         </div>
       )}
     </>

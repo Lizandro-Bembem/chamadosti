@@ -5,12 +5,15 @@ import { useApp } from '../contexto.jsx';
 import { Carregando, Erro, PrioridadeBadge, SlaBadge, StatusBadge, Vazio } from '../components/ui.jsx';
 import { dataHora, finalizado, hora, data as soData, numero } from '../util.js';
 import { CheckAnimado } from '../components/animacao.jsx';
+import Icone, { IconeCategoria } from '../components/Icone.jsx';
 
-function Bloco({ titulo, children, acao }) {
+function Bloco({ titulo, icone, children, acao }) {
   return (
     <section className="cartao overflow-hidden">
       <div className="flex items-center justify-between border-b border-borda px-5 py-3">
-        <h2 className="text-sm font-bold tracking-wide text-primaria uppercase">{titulo}</h2>
+        <h2 className="flex items-center gap-2 text-sm font-bold tracking-wide text-primaria uppercase">
+          {icone && <Icone nome={icone} className="size-4 text-texto-suave" forca={2} />}{titulo}
+        </h2>
         {acao}
       </div>
       <div className="p-5">{children}</div>
@@ -47,7 +50,7 @@ function Historico({ itens }) {
             <p className="font-mono text-sm font-bold text-primaria">{hora(h.criado_em)}</p>
             {comentario ? (
               <div className="mt-1 rounded-lg rounded-tl-none bg-superficie px-3 py-2 text-sm">
-                <p className="mb-0.5 text-xs font-semibold text-texto-suave">💬 {h.usuario_nome}</p>
+                <p className="mb-0.5 flex items-center gap-1.5 text-xs font-semibold text-texto-suave"><Icone nome="mensagem" className="size-3.5" /> {h.usuario_nome}</p>
                 <p className="whitespace-pre-wrap">{h.descricao}</p>
               </div>
             ) : (
@@ -103,7 +106,7 @@ function AcoesTecnico({ chamado, onAtualizado }) {
         {!finalizado(chamado.status) && chamado.tecnico_id !== usuario.id && (
           <button type="button" className="btn-destaque w-full" disabled={salvando}
             onClick={() => executar(() => api(`/chamados/${chamado.id}/assumir`, { method: 'POST' }))}>
-            🙋 Assumir chamado
+            <Icone nome="assumir" className="size-4" forca={2} /> Assumir chamado
           </button>
         )}
         <form onSubmit={salvar} className="space-y-3">
@@ -193,7 +196,7 @@ export default function ChamadoDetalhe() {
   }, [carregar]);
 
   if (erro && !chamado) {
-    return <Vazio icone="🔎" titulo={erro}><Link to="/chamados" className="text-primaria underline">Voltar para os chamados</Link></Vazio>;
+    return <Vazio icone="busca" titulo={erro}><Link to="/chamados" className="text-primaria underline">Voltar para os chamados</Link></Vazio>;
   }
   if (!chamado) return <Carregando />;
 
@@ -230,7 +233,7 @@ export default function ChamadoDetalhe() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div>
       {local.state?.criado && (
         <div className="brilho mb-5 flex animate-surgir items-center gap-4 rounded-2xl border border-primaria/30 bg-primaria-clara p-4 sm:p-5">
           <CheckAnimado tamanho={56} className="shrink-0" />
@@ -243,10 +246,10 @@ export default function ChamadoDetalhe() {
         </div>
       )}
 
-      <Link to="/chamados" className="text-sm font-semibold text-texto-suave hover:text-primaria">← Chamados</Link>
+      <Link to="/chamados" className="inline-flex items-center gap-1.5 text-sm font-semibold text-texto-suave hover:text-primaria"><Icone nome="setaEsquerda" className="size-4" forca={2} /> Chamados</Link>
       <div className="mt-2 mb-6 flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="grid size-14 animate-pop place-items-center rounded-2xl bg-primaria text-3xl" aria-hidden>{cat.icone}</span>
+          <span className="grid size-14 animate-pop place-items-center rounded-2xl bg-texto text-fundo"><IconeCategoria id={chamado.categoria} className="size-7" /></span>
           <div>
             <h1 className="font-mono text-2xl font-bold text-primaria">{numero(chamado.id)} - {cat.nome}</h1>
             <p className="text-sm text-texto-suave">{chamado.setor} · {chamado.nome_usuario} · aberto em {dataHora(chamado.criado_em)}</p>
@@ -277,13 +280,13 @@ export default function ChamadoDetalhe() {
               <a href={`/uploads/${chamado.anexo}`} target="_blank" rel="noreferrer" className="mt-4 inline-block">
                 <img src={`/uploads/${chamado.anexo}`} alt="Imagem anexada ao chamado"
                   className="max-h-72 rounded-lg border border-borda object-contain hover:opacity-90" />
-                <span className="mt-1 block text-xs text-texto-suave">📎 Clique para ampliar</span>
+                <span className="mt-1 flex items-center gap-1 text-xs text-texto-suave"><Icone nome="clipe" className="size-3.5" /> Clique para ampliar</span>
               </a>
             )}
           </Bloco>
 
           {diag && (
-            <Bloco titulo="🤖 Assistente inteligente">
+            <Bloco titulo="Assistente inteligente" icone="robo">
               <ul className="mb-3 space-y-1 text-sm">
                 {diag.respostas.map((r) => (
                   <li key={r.pergunta} className="flex justify-between gap-4 border-b border-borda/60 pb-1">
@@ -334,7 +337,7 @@ export default function ChamadoDetalhe() {
           </Bloco>
 
           {chamado.equipamento && (
-            <Bloco titulo="💻 Equipamento">
+            <Bloco titulo="Equipamento" icone="monitor">
               <Dados itens={[
                 ['Computador', chamado.equipamento.nome_computador],
                 ['Usuário', chamado.equipamento.usuario_nome],

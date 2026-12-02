@@ -2,7 +2,7 @@
 
 Help Desk interno para a equipe de TI: abertura de chamados com **assistente inteligente**, acompanhamento do atendimento, SLA, base de conhecimento, cadastro de equipamentos, dashboard e notificações.
 
-**Paleta:** principal `#075930` · branco `#FEFEFD` · laranja `#FE7C00`
+**Paleta:** principal `#590707` · branco `#FEFEFD` · laranja `#FE7C00`
 
 ## Tecnologias
 

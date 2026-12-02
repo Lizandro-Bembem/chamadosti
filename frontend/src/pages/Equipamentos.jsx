@@ -108,7 +108,7 @@ export default function Equipamentos() {
 
       <section className="cartao overflow-hidden">
         {!lista && <Carregando />}
-        {lista?.length === 0 && <Vazio icone="💻" titulo="Nenhum equipamento encontrado" />}
+        {lista?.length === 0 && <Vazio icone="monitor" titulo="Nenhum equipamento encontrado" />}
         {lista?.length > 0 && (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px] text-sm">

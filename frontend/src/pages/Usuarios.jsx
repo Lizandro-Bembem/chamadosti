@@ -111,7 +111,12 @@ export default function Usuarios() {
                     </td>
                     <td className="px-3 py-2.5">{u.setor ?? '—'}</td>
                     <td className="px-3 py-2.5">{u.ramal ?? '—'}</td>
-                    <td className="px-3 py-2.5">{u.ativo ? '🟢 Ativo' : '⚪ Inativo'}</td>
+                    <td className="px-3 py-2.5">
+                      <span className={`inline-flex items-center gap-1.5 ${u.ativo ? 'text-texto' : 'text-texto-suave'}`}>
+                        <span className={`size-2 rounded-full ${u.ativo ? 'bg-emerald-600' : 'bg-zinc-300'}`} />
+                        {u.ativo ? 'Ativo' : 'Inativo'}
+                      </span>
+                    </td>
                     <td className="px-3 py-2.5 text-right">
                       <button type="button" className="font-semibold text-primaria hover:underline" onClick={() => setEditando(u)}>Editar</button>
                     </td>

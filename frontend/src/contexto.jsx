@@ -61,7 +61,7 @@ export function AppProvider({ children }) {
       carregarCatalogo,
       ehTI: usuario?.perfil === 'tecnico' || usuario?.perfil === 'admin',
       ehAdmin: usuario?.perfil === 'admin',
-      categoria: (id) => busca(catalogo?.categorias, id) ?? { id, nome: id, icone: '❓' },
+      categoria: (id) => busca(catalogo?.categorias, id) ?? { id, nome: id },
       nomeStatus: (id) => busca(catalogo?.status, id)?.nome ?? id,
       prioridade: (id) => busca(catalogo?.prioridades, id) ?? { id, nome: id, slaMinutos: 0 },
     };

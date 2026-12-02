@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { preferePoucoMovimento } from './animacao.jsx';
+import Icone from './Icone.jsx';
 
 // Cada "tema" é um status do chamado: muda as cores do cartão e o que aparece no histórico do verso.
 const TEMAS = [
@@ -8,12 +9,12 @@ const TEMAS = [
     fundo: 'linear-gradient(135deg, #ff9a33 0%, #FE7C00 45%, #c85f00 100%)', texto: '#FEFEFD', selo: 'rgb(254 254 253 / 0.22)',
   },
   {
-    id: 'em_atendimento', nome: 'Em atendimento', ponto: '#075930', etapas: 3,
-    fundo: 'linear-gradient(135deg, #0f7a45 0%, #075930 50%, #03361b 100%)', texto: '#FEFEFD', selo: 'rgb(254 124 0 / 0.9)',
+    id: 'em_atendimento', nome: 'Em atendimento', ponto: '#590707', etapas: 3,
+    fundo: 'linear-gradient(135deg, #7a0f0f 0%, #590707 50%, #360303 100%)', texto: '#FEFEFD', selo: 'rgb(254 124 0 / 0.9)',
   },
   {
     id: 'resolvido', nome: 'Resolvido', ponto: '#2f7a55', etapas: 5,
-    fundo: 'linear-gradient(135deg, #FEFEFD 0%, #eef5f1 55%, #d9eae1 100%)', texto: '#075930', selo: 'rgb(7 89 48 / 0.12)',
+    fundo: 'linear-gradient(135deg, #FEFEFD 0%, #eef5f1 55%, #d9eae1 100%)', texto: '#590707', selo: 'rgb(89 7 7 / 0.12)',
   },
 ];
 
@@ -126,7 +127,7 @@ export default function CartaoChamado3D() {
               </span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="grid h-10 w-12 place-items-center rounded-lg text-2xl shadow-inner" style={{ background: 'linear-gradient(135deg, #f8d77a, #d9a93a)' }}>🖨️</span>
+              <span className="grid h-10 w-12 place-items-center rounded-lg bg-black/25 shadow-inner ring-1 ring-white/20"><Icone nome="impressora" className="size-6" /></span>
               <span className="font-mono text-xl font-bold tracking-wider">#001 - Impressora</span>
             </div>
             <div className="flex items-end justify-between text-xs">
@@ -136,7 +137,7 @@ export default function CartaoChamado3D() {
               </span>
               <span className="text-right">
                 <span className="block opacity-70">SLA</span>
-                <span className="font-semibold">⏱ {tema === 2 ? 'Cumprido' : '8h'}</span>
+                <span className="inline-flex items-center gap-1 font-semibold"><Icone nome="relogio" className="size-3.5" forca={2} /> {tema === 2 ? 'Cumprido' : '8h'}</span>
               </span>
             </div>
             <span style={reflexo} />
@@ -144,7 +145,7 @@ export default function CartaoChamado3D() {
 
           {/* Verso */}
           <div style={{ ...face, transform: 'rotateY(180deg)' }} className="overflow-hidden">
-            <div className="mt-5 h-9" style={{ background: tema === 2 ? '#075930' : 'rgb(0 0 0 / 0.45)' }} />
+            <div className="mt-5 h-9" style={{ background: tema === 2 ? '#590707' : 'rgb(0 0 0 / 0.45)' }} />
             <div className="px-5 pt-3">
               <p className="mb-1.5 text-[11px] font-bold tracking-widest uppercase opacity-80">Histórico</p>
               <ol className="space-y-0.5 font-mono text-[11px]">

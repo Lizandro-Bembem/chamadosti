@@ -6,8 +6,6 @@ import CartaoChamado3D from '../components/CartaoChamado3D.jsx';
 
 export default function Login() {
   const { entrar } = useApp();
-  const [email, setEmail] = useState('');
-  const [senha, setSenha] = useState('');
   const [erro, setErro] = useState('');
   const [enviando, setEnviando] = useState(false);
 
@@ -16,7 +14,8 @@ export default function Login() {
     setErro('');
     setEnviando(true);
     try {
-      await entrar(email, senha);
+      // Acesso direto com o administrador padrão criado por `npm run db:setup`.
+      await entrar('admin@empresa.local', 'admin123');
     } catch (err) {
       setErro(err.message);
       setEnviando(false);
@@ -26,8 +25,8 @@ export default function Login() {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <section className="relative hidden overflow-hidden bg-primaria p-12 text-fundo lg:flex lg:flex-col lg:justify-between">
-        {/* Marca d'água gigante ao fundo */}
-        <span className="splash-marca-dagua pointer-events-none absolute top-1/2 -left-10 -translate-y-1/2 text-[17vw] leading-none font-black whitespace-nowrap text-fundo/[0.045] select-none" aria-hidden>
+        {/* Marca d'água gigante ao fundo, passando da direita para a esquerda sem parar */}
+        <span className="letreiro pointer-events-none absolute top-1/2 -left-10 -translate-y-1/2 text-[17vw] leading-none font-black whitespace-nowrap text-fundo/[0.045] select-none" aria-hidden>
           HELP DESK
         </span>
         <div className="relative animate-entrar"><Logo /></div>
@@ -52,24 +51,13 @@ export default function Login() {
         <form onSubmit={enviar} className="w-full max-w-sm animate-entrar space-y-5 [animation-delay:200ms]">
           <div className="mb-8 rounded-xl bg-primaria p-4 lg:hidden"><Logo /></div>
           <div>
-            <h2 className="text-2xl font-bold text-primaria">Entrar</h2>
-            <p className="mt-1 text-sm text-texto-suave">Use seu e-mail e senha da empresa.</p>
+            <h2 className="text-2xl font-bold text-primaria">Bem-vindo</h2>
+            <p className="mt-1 text-sm text-texto-suave">Clique em Entrar para acessar o sistema.</p>
           </div>
           <Erro>{erro}</Erro>
-          <label className="block">
-            <span className="rotulo">E-mail</span>
-            <input type="email" className="campo" value={email} onChange={(e) => setEmail(e.target.value)}
-              autoComplete="username" required autoFocus />
-          </label>
-          <label className="block">
-            <span className="rotulo">Senha</span>
-            <input type="password" className="campo" value={senha} onChange={(e) => setSenha(e.target.value)}
-              autoComplete="current-password" required />
-          </label>
-          <button type="submit" className="btn-primario w-full py-2.5" disabled={enviando}>
+          <button type="submit" className="btn-primario w-full py-2.5" disabled={enviando} autoFocus>
             {enviando ? 'Entrando...' : 'Entrar'}
           </button>
-          <p className="text-center text-xs text-texto-suave">Esqueceu a senha? Fale com a equipe de TI.</p>
         </form>
       </section>
     </div>

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useApp } from '../contexto.jsx';
 import { situacaoSla } from '../util.js';
+import Icone from './Icone.jsx';
 
 export function Carregando({ tela = false, texto = 'Carregando...' }) {
   return (
@@ -20,10 +21,12 @@ export function Erro({ children }) {
   );
 }
 
-export function Vazio({ icone = '📭', titulo, children }) {
+export function Vazio({ icone = 'caixa', titulo, children }) {
   return (
     <div className="flex flex-col items-center gap-2 px-4 py-14 text-center">
-      <span className="text-4xl" aria-hidden>{icone}</span>
+      <span className="mb-1 grid size-14 place-items-center rounded-full bg-superficie text-texto-suave ring-1 ring-borda">
+        <Icone nome={icone} className="size-7" forca={1.5} />
+      </span>
       <p className="font-semibold">{titulo}</p>
       {children && <div className="max-w-sm text-sm text-texto-suave">{children}</div>}
     </div>
@@ -66,13 +69,25 @@ const CORES_PRIORIDADE = {
   alta: 'text-destaque-escuro',
   critica: 'text-red-700',
 };
-const MARCADOR_PRIORIDADE = { baixa: '▁', media: '▃', alta: '▅', critica: '▇' };
+const NIVEL_PRIORIDADE = { baixa: 1, media: 2, alta: 3, critica: 4 };
+
+// Quatro barrinhas de sinal: quanto mais preenchidas, maior a prioridade
+function Barras({ nivel }) {
+  return (
+    <svg viewBox="0 0 16 12" className="h-3 w-4" aria-hidden>
+      {[0, 1, 2, 3].map((i) => (
+        <rect key={i} x={i * 4} y={9 - i * 3} width="3" height={3 + i * 3} rx="0.5"
+          fill="currentColor" opacity={i < nivel ? 1 : 0.2} />
+      ))}
+    </svg>
+  );
+}
 
 export function PrioridadeBadge({ prioridade: id }) {
   const { prioridade } = useApp();
   return (
     <span className={`inline-flex items-center gap-1 text-xs font-semibold ${CORES_PRIORIDADE[id] ?? ''}`}>
-      <span aria-hidden>{MARCADOR_PRIORIDADE[id]}</span>
+      <Barras nivel={NIVEL_PRIORIDADE[id] ?? 0} />
       {prioridade(id).nome}
     </span>
   );
@@ -85,13 +100,13 @@ const CORES_SLA = {
   cumprido: 'text-emerald-700',
   estourado: 'text-red-700',
 };
-const ICONES_SLA = { ok: '⏱', atencao: '⚠', vencido: '⛔', cumprido: '✔', estourado: '✖' };
+const ICONES_SLA = { ok: 'relogio', atencao: 'alerta', vencido: 'bloqueado', cumprido: 'checkCirculo', estourado: 'xCirculo' };
 
 export function SlaBadge({ chamado }) {
   const s = situacaoSla(chamado);
   return (
     <span className={`inline-flex items-center gap-1 text-xs font-medium ${CORES_SLA[s.nivel]}`}>
-      <span aria-hidden>{ICONES_SLA[s.nivel]}</span>
+      <Icone nome={ICONES_SLA[s.nivel]} className="size-3.5" forca={2} />
       {s.texto}
     </span>
   );
@@ -117,7 +132,7 @@ export function Modal({ titulo, aberto, onFechar, children, largura = 'max-w-lg'
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-borda bg-fundo px-5 py-4">
           <h2 className="text-lg font-bold text-primaria">{titulo}</h2>
-          <button type="button" onClick={onFechar} className="rounded-md px-2 py-1 text-xl leading-none text-texto-suave hover:bg-superficie" aria-label="Fechar">×</button>
+          <button type="button" onClick={onFechar} className="rounded-md p-1.5 text-texto-suave hover:bg-superficie hover:text-texto" aria-label="Fechar"><Icone nome="x" forca={2} /></button>
         </div>
         <div className="p-5">{children}</div>
       </div>

@@ -79,7 +79,7 @@ export default function Chamados() {
             </label>
           )}
           {select('status', 'Status', [['abertos', 'Em aberto (todos)'], ['', 'Todos'], ...catalogo.status.map((s) => [s.id, s.nome])])}
-          {select('categoria', 'Categoria', [['', 'Todas'], ...catalogo.categorias.map((c) => [c.id, `${c.icone} ${c.nome}`])])}
+          {select('categoria', 'Categoria', [['', 'Todas'], ...catalogo.categorias.map((c) => [c.id, c.nome])])}
           {ehTI && select('setor', 'Setor', [['', 'Todos'], ...catalogo.setores.map((s) => [s, s])])}
           {ehTI && select('tecnico', 'Técnico', [['', 'Todos'], ['nenhum', 'Sem técnico'], ...catalogo.tecnicos.map((t) => [String(t.id), t.nome])])}
           {select('prioridade', 'Prioridade', [['', 'Todas'], ...catalogo.prioridades.map((p) => [p.id, p.nome])])}

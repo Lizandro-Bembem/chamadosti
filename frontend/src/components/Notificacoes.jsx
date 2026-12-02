@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
 import { tempoRelativo } from '../util.js';
+import Icone from './Icone.jsx';
 
-const ICONES = { novo_chamado: '🆕', atualizado: '🔄', resolvido: '✅', sla: '⏰' };
+const ICONES = { novo_chamado: 'maisCirculo', atualizado: 'atualizar', resolvido: 'checkCirculo', sla: 'relogio' };
 const INTERVALO_MS = 30000;
 
 export default function Notificacoes() {
@@ -82,7 +83,9 @@ export default function Notificacoes() {
                 <li key={n.id} className="escalonado" style={{ '--i': i }}>
                   <button type="button" onClick={() => clicar(n)}
                     className={`flex w-full gap-3 border-b border-borda/60 px-4 py-3 text-left hover:bg-superficie ${n.lida ? '' : 'bg-destaque-claro/50'}`}>
-                    <span aria-hidden className="text-lg">{ICONES[n.tipo] ?? '🔔'}</span>
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-superficie text-texto-suave ring-1 ring-borda">
+                      <Icone nome={ICONES[n.tipo] ?? 'sino'} className="size-4" />
+                    </span>
                     <span className="min-w-0 flex-1">
                       <span className={`block text-sm ${n.lida ? 'text-texto-suave' : 'font-medium'}`}>{n.mensagem}</span>
                       <span className="mt-0.5 block text-xs text-texto-suave">{tempoRelativo(n.criado_em)}</span>

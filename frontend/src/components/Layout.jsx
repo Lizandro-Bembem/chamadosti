@@ -3,19 +3,20 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useApp } from '../contexto.jsx';
 import Notificacoes from './Notificacoes.jsx';
 import TrocarSenha from './TrocarSenha.jsx';
+import Icone from './Icone.jsx';
 
 const PERFIS = { usuario: 'Usuário', tecnico: 'Técnico', admin: 'Administrador' };
 
 function menu({ ehTI, ehAdmin }) {
   const itens = [];
-  if (ehTI) itens.push({ para: '/painel', texto: 'Painel do técnico', icone: '🧰' });
-  itens.push({ para: '/chamados', texto: ehTI ? 'Chamados' : 'Meus chamados', icone: '🎫', fim: true });
+  if (ehTI) itens.push({ para: '/painel', texto: 'Painel do técnico', icone: 'painel' });
+  itens.push({ para: '/chamados', texto: ehTI ? 'Chamados' : 'Meus chamados', icone: 'ticket', fim: true });
   if (ehTI) {
-    itens.push({ para: '/dashboard', texto: 'Dashboard', icone: '📊' });
-    itens.push({ para: '/equipamentos', texto: 'Equipamentos', icone: '💻' });
+    itens.push({ para: '/dashboard', texto: 'Dashboard', icone: 'grafico' });
+    itens.push({ para: '/equipamentos', texto: 'Equipamentos', icone: 'monitor' });
   }
-  itens.push({ para: '/base-conhecimento', texto: 'Base de conhecimento', icone: '📚' });
-  if (ehAdmin) itens.push({ para: '/usuarios', texto: 'Usuários', icone: '👥' });
+  itens.push({ para: '/base-conhecimento', texto: 'Base de conhecimento', icone: 'livro' });
+  if (ehAdmin) itens.push({ para: '/usuarios', texto: 'Usuários', icone: 'usuarios' });
   return itens;
 }
 
@@ -24,8 +25,8 @@ export function Logo({ claro = true }) {
     <span className="flex items-center gap-2.5">
       <span className="grid size-9 place-items-center rounded-lg bg-fundo/10 ring-1 ring-fundo/25">
         <svg viewBox="0 0 32 32" className="size-6" aria-hidden>
-          <path d="M8 10h16v10H8z" fill="none" stroke={claro ? '#FEFEFD' : '#075930'} strokeWidth="2.2" strokeLinejoin="round" />
-          <path d="M12.5 24h7M16 20v4" stroke={claro ? '#FEFEFD' : '#075930'} strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M8 10h16v10H8z" fill="none" stroke={claro ? '#FEFEFD' : '#590707'} strokeWidth="2.2" strokeLinejoin="round" />
+          <path d="M12.5 24h7M16 20v4" stroke={claro ? '#FEFEFD' : '#590707'} strokeWidth="2.2" strokeLinecap="round" />
           <circle cx="24.5" cy="8.5" r="3.6" fill="#FE7C00" />
         </svg>
       </span>
@@ -56,11 +57,11 @@ export default function Layout() {
         Chamados TI
       </span>
       <header className="sticky top-0 z-40 bg-primaria text-fundo shadow-md">
-        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4">
+        <div className="flex h-16 items-center justify-between gap-3 px-4 lg:px-6">
           <Link to="/" aria-label="Início"><Logo /></Link>
           <div className="flex items-center gap-2">
             <Link to="/chamados/novo" className="btn-destaque hidden sm:inline-flex">
-              <span className="text-base leading-none">+</span> Novo Chamado
+              <Icone nome="mais" className="size-4" forca={2.25} /> Novo Chamado
             </Link>
             <Notificacoes />
             <div className="relative">
@@ -101,13 +102,13 @@ export default function Layout() {
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-[1400px] flex-col lg:flex-row">
+      <div className="flex flex-col lg:flex-row">
         <nav className="sticky top-16 z-30 border-b border-borda bg-fundo lg:h-[calc(100vh-4rem)] lg:w-60 lg:shrink-0 lg:border-r lg:border-b-0">
           <div className="flex gap-1 overflow-x-auto p-2 lg:flex-col lg:p-4">
-            <Link to="/chamados/novo" className="btn-destaque mb-0 shrink-0 sm:hidden">+ Novo</Link>
+            <Link to="/chamados/novo" className="btn-destaque mb-0 shrink-0 sm:hidden"><Icone nome="mais" className="size-4" forca={2.25} /> Novo</Link>
             {itens.map((i) => (
               <NavLink key={i.para} to={i.para} end={i.fim} className={classeLink}>
-                <span aria-hidden>{i.icone}</span>{i.texto}
+                <Icone nome={i.icone} className="size-[18px]" />{i.texto}
               </NavLink>
             ))}
           </div>
