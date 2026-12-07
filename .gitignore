@@ -38,3 +38,6 @@ backend/uploads/
 ### IntelliJ (configurações pessoais) ###
 .idea/
 *.iml
+
+.vercel
+.env*

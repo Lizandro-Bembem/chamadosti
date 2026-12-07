@@ -23,6 +23,7 @@ export const config = {
   databaseUrl: process.env.DATABASE_URL,
   timezone: process.env.TIMEZONE || 'America/Sao_Paulo',
   jwtSecret: process.env.JWT_SECRET || 'chamados-ti-segredo-de-desenvolvimento',
-  uploadDir: path.join(raiz, 'uploads'),
+  // shortcut: na Vercel só /tmp aceita escrita e é temporário; anexos somem. Trocar por Supabase Storage se precisar guardar.
+  uploadDir: process.env.VERCEL ? '/tmp/uploads' : path.join(raiz, 'uploads'),
   frontendDist: path.resolve(raiz, '..', 'frontend', 'dist'),
 };

@@ -10,6 +10,9 @@ export const pool = new pg.Pool({
   options: `-c timezone=${config.timezone}`,
 });
 
+// O pooler do Supabase ignora "options": define o fuso em cada conexão nova.
+pool.on('connect', (client) => client.query(`SET timezone TO '${config.timezone}'`));
+
 export const query = (text, params) => pool.query(text, params);
 
 export async function transacao(fn) {

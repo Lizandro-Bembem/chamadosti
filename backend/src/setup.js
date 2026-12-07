@@ -2,6 +2,8 @@
 // Uso: npm run db:setup              -> estrutura + usuários e dados de demonstração
 //      npm run db:setup -- --sem-demo -> estrutura + apenas o administrador
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import bcrypt from 'bcryptjs';
 import { config } from './config.js';
@@ -164,17 +166,17 @@ async function popular(db) {
   }
 }
 
-async function main() {
-  await criarBancoSeNecessario();
+async function preparar({ apagar = false } = {}) {
   const db = new pg.Client({ connectionString: config.databaseUrl, options: `-c timezone=${config.timezone}` });
   await db.connect();
   try {
     await db.query(fs.readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
-    console.log('Tabelas criadas/atualizadas.');
     await db.query('BEGIN');
+    if (apagar) {
+      await db.query('TRUNCATE notificacoes, historico, chamados, equipamentos, base_conhecimento, usuarios RESTART IDENTITY CASCADE');
+    }
     await popular(db);
     await db.query('COMMIT');
-    console.log('Pronto! Acesse com admin@empresa.local / admin123');
   } catch (erro) {
     await db.query('ROLLBACK').catch(() => {});
     throw erro;
@@ -183,7 +185,16 @@ async function main() {
   }
 }
 
-main().catch((erro) => {
-  console.error('Falha ao preparar o banco:', erro.message);
-  process.exit(1);
-});
+/** Apaga tudo e recria os dados de demonstração (usado pelo reset diário). */
+export const resetarBanco = () => preparar({ apagar: true });
+
+// Só executa a configuração quando rodado direto (npm run db:setup), não quando importado pela API.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  criarBancoSeNecessario()
+    .then(() => preparar())
+    .then(() => console.log('Pronto! Acesse com admin@empresa.local / admin123'))
+    .catch((erro) => {
+      console.error('Falha ao preparar o banco:', erro.message);
+      process.exit(1);
+    });
+}

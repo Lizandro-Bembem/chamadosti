@@ -11,6 +11,7 @@ import {
   baseRouter, catalogoRouter, equipamentosRouter, notificacoesRouter, usuariosRouter,
 } from './routes/cadastros.js';
 import { iniciarMonitorSla } from './sla.js';
+import { resetarBanco } from './setup.js';
 
 const app = express();
 app.disable('x-powered-by');
@@ -27,7 +28,16 @@ app.use('/api/equipamentos', autenticar, equipamentosRouter);
 app.use('/api/base-conhecimento', autenticar, baseRouter);
 app.use('/api/usuarios', autenticar, usuariosRouter);
 app.use('/api/notificacoes', autenticar, notificacoesRouter);
-app.use('/api', (req, res) => res.status(404).json({ erro: 'Rota não encontrada.' }));
+
+// Chamado pelo Vercel Cron uma vez por dia (vercel.json): volta o banco para os dados de demonstração.
+app.get('/api/reset', async (req, res) => {
+  const segredo = process.env.CRON_SECRET;
+  if (!segredo || req.headers.authorization !== `Bearer ${segredo}`) return res.status(401).json({ erro: 'Não autorizado.' });
+  await resetarBanco();
+  res.json({ ok: true });
+});
+
+app.use('/api',(req, res) => res.status(404).json({ erro: 'Rota não encontrada.' }));
 
 // Em produção, a própria API entrega o front-end compilado (frontend/dist)
 if (fs.existsSync(config.frontendDist)) {
@@ -49,7 +59,12 @@ app.use((erro, req, res, next) => {
   res.status(500).json({ erro: 'Erro interno no servidor.' });
 });
 
-app.listen(config.port, () => {
-  console.log(`Chamados TI rodando em http://localhost:${config.port}`);
-  iniciarMonitorSla();
-});
+// Na Vercel a API roda como função (api/index.js): sem servidor fixo nem monitor de SLA em segundo plano.
+if (!process.env.VERCEL) {
+  app.listen(config.port, () => {
+    console.log(`Chamados TI rodando em http://localhost:${config.port}`);
+    iniciarMonitorSla();
+  });
+}
+
+export default app;

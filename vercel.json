@@ -1,0 +1,17 @@
+{
+  "installCommand": "npm run instalar",
+  "buildCommand": "npm run build",
+  "outputDirectory": "frontend/dist",
+  "regions": ["gru1"],
+  "functions": {
+    "api/index.js": { "includeFiles": "backend/src/schema.sql" }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" },
+    { "source": "/uploads/(.*)", "destination": "/api" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
+  "crons": [
+    { "path": "/api/reset", "schedule": "0 6 * * *" }
+  ]
+}

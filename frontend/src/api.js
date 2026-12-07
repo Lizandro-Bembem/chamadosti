@@ -28,12 +28,16 @@ export async function api(caminho, { method = 'GET', body, form } = {}) {
     payload = JSON.stringify(body);
   }
 
+  // Sem API (rede falhou ou resposta não é JSON da API, ex.: site estático) → modo demonstração.
+  const usarDemo = async () => (await import('./demo.js')).demo(caminho, { method, body });
+
   let resposta;
   try {
     resposta = await fetch(`/api${caminho}`, { method, headers, body: payload });
   } catch {
-    throw new Error('Não foi possível conectar ao servidor. Verifique se a API está rodando.');
+    return usarDemo();
   }
+  if (!resposta.headers.get('content-type')?.includes('application/json') && resposta.status !== 204) return usarDemo();
 
   if (resposta.status === 401 && caminho !== '/auth/login') {
     sessao.limpar();
