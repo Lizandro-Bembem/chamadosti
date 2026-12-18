@@ -38,6 +38,11 @@ const USUARIOS = [
   { nome: 'Maria Santos', email: 'maria@empresa.local', senha: '123456', perfil: 'usuario', setor: 'Compras', ramal: '2020' },
   { nome: 'Carlos Oliveira', email: 'carlos@empresa.local', senha: '123456', perfil: 'usuario', setor: 'RH', ramal: '2030' },
   { nome: 'Fernanda Costa', email: 'fernanda@empresa.local', senha: '123456', perfil: 'usuario', setor: 'Comercial', ramal: '2040' },
+  { nome: 'Rafael Mendes', email: 'rafael.ti@empresa.local', senha: '123456', perfil: 'tecnico', setor: 'TI', ramal: '2003' },
+  { nome: 'Juliana Rocha', email: 'juliana@empresa.local', senha: '123456', perfil: 'usuario', setor: 'Marketing', ramal: '2050' },
+  { nome: 'Bruno Almeida', email: 'bruno@empresa.local', senha: '123456', perfil: 'usuario', setor: 'Logística', ramal: '2060' },
+  { nome: 'Patrícia Gomes', email: 'patricia@empresa.local', senha: '123456', perfil: 'usuario', setor: 'Jurídico', ramal: '2070' },
+  { nome: 'Lucas Ferreira', email: 'lucas@empresa.local', senha: '123456', perfil: 'usuario', setor: 'Diretoria', ramal: '2080' },
 ];
 
 const EQUIPAMENTOS = [
@@ -46,6 +51,12 @@ const EQUIPAMENTOS = [
   ['RH-PC01', 'carlos@empresa.local', 'RH', '192.168.1.48', '3C:52:82:1A:4F:31', 'PAT-1003', 'Windows 10 Pro', 'Office 2019', 'Kaspersky'],
   ['COM-NB01', 'fernanda@empresa.local', 'Comercial', '192.168.1.62', '3C:52:82:1A:4F:47', 'PAT-1004', 'Windows 11 Pro', 'Microsoft 365', 'Windows Defender'],
   ['FIN-PC02', null, 'Financeiro', '192.168.1.22', '3C:52:82:1A:4F:11', 'PAT-1005', 'Windows 10 Pro', 'Office 2019', 'Windows Defender'],
+  ['MKT-PC01', 'juliana@empresa.local', 'Marketing', '192.168.1.71', '3C:52:82:1A:4F:58', 'PAT-1006', 'Windows 11 Pro', 'Microsoft 365', 'Windows Defender'],
+  ['LOG-PC01', 'bruno@empresa.local', 'Logística', '192.168.1.84', '3C:52:82:1A:4F:63', 'PAT-1007', 'Windows 10 Pro', 'Office 2019', 'Kaspersky'],
+  ['JUR-NB01', 'patricia@empresa.local', 'Jurídico', '192.168.1.92', '3C:52:82:1A:4F:75', 'PAT-1008', 'Windows 11 Pro', 'Microsoft 365', 'Windows Defender'],
+  ['DIR-NB01', 'lucas@empresa.local', 'Diretoria', '192.168.1.10', '3C:52:82:1A:4F:80', 'PAT-1009', 'Windows 11 Pro', 'Microsoft 365', 'Windows Defender'],
+  ['LOG-PC02', null, 'Logística', '192.168.1.85', '3C:52:82:1A:4F:64', 'PAT-1010', 'Windows 10 Pro', 'Office 2016', 'Windows Defender'],
+  ['RH-PC02', null, 'RH', '192.168.1.49', '3C:52:82:1A:4F:32', 'PAT-1011', 'Windows 11 Pro', 'Office 2021', 'Kaspersky'],
 ];
 
 const BASE_CONHECIMENTO = [
@@ -57,6 +68,9 @@ const BASE_CONHECIMENTO = [
   ['senha', 'Redefinição de senha', ['Confirmar identidade do usuário', 'Desbloquear conta no AD', 'Gerar senha temporária', 'Exigir troca no próximo login']],
   ['sistema', 'Sistema indisponível', ['Verificar se o serviço está no ar', 'Testar acesso de outra estação', 'Verificar logs do servidor', 'Acionar fornecedor se necessário']],
   ['acesso_pasta', 'Acesso a pasta de rede', ['Confirmar aprovação do gestor', 'Verificar grupo do usuário no AD', 'Ajustar permissões da pasta', 'Remapear unidade de rede']],
+  ['telefonia', 'Ramal sem funcionar', ['Verificar cabo e energia do aparelho', 'Conferir registro do ramal no PABX', 'Testar ligação interna e externa', 'Trocar o aparelho se necessário']],
+  ['cameras', 'Câmera sem imagem', ['Verificar energia (PoE) e cabo', 'Testar ping no IP da câmera', 'Reiniciar a câmera', 'Conferir gravação no DVR/NVR']],
+  ['permissoes', 'Instalação de programa', ['Confirmar aprovação do gestor', 'Verificar licença do programa', 'Instalar com conta administrativa', 'Registrar no inventário']],
 ];
 
 // [email solicitante, categoria, prioridade, descrição, status, técnico, minutos atrás, minutos até resolver]
@@ -79,6 +93,22 @@ const CHAMADOS_DEMO = [
   ['fernanda@empresa.local', 'outros', 'baixa', 'Solicito um mouse novo, o atual está falhando.', 'fechado', 'pedro.ti@empresa.local', 60 * 240, 600, null],
   ['joao@empresa.local', 'email', 'media', 'Outlook pedindo senha toda hora.', 'fechado', 'pedro.ti@empresa.local', 60 * 300, 35, 'PAT-1001'],
   ['carlos@empresa.local', 'impressora', 'media', 'Impressora do RH imprimindo manchado.', 'fechado', 'ana.ti@empresa.local', 60 * 330, 520, null],
+  ['juliana@empresa.local', 'permissoes', 'media', 'Preciso do Photoshop instalado para as artes da campanha.', 'aberto', null, 15, null, 'PAT-1006'],
+  ['bruno@empresa.local', 'impressora', 'critica', 'Impressora de etiquetas parada, expedição travada.', 'em_atendimento', 'rafael.ti@empresa.local', 35, null, 'PAT-1007'],
+  ['patricia@empresa.local', 'acesso_pasta', 'media', 'Sem acesso à pasta de contratos depois da troca de computador.', 'aberto', null, 55, null, 'PAT-1008'],
+  ['lucas@empresa.local', 'email', 'alta', 'Não consigo acessar o e-mail no celular.', 'em_atendimento', 'ana.ti@empresa.local', 70, null, null],
+  ['juliana@empresa.local', 'internet', 'media', 'Wi-Fi da sala de reunião caindo toda hora.', 'aguardando_fornecedor', 'rafael.ti@empresa.local', 60 * 6, null, null],
+  ['bruno@empresa.local', 'computador_lento', 'media', 'Computador da logística travando ao emitir notas.', 'aguardando_usuario', 'pedro.ti@empresa.local', 60 * 4, null, 'PAT-1007'],
+  ['patricia@empresa.local', 'telefonia', 'baixa', 'Headset do ramal com chiado.', 'resolvido', 'rafael.ti@empresa.local', 60 * 8, 60, null],
+  ['lucas@empresa.local', 'sistema', 'critica', 'ERP fora do ar para toda a diretoria.', 'fechado', 'pedro.ti@empresa.local', 60 * 30, 20, null],
+  ['juliana@empresa.local', 'senha', 'media', 'Senha do e-mail expirou.', 'fechado', 'rafael.ti@empresa.local', 60 * 45, 10, null],
+  ['bruno@empresa.local', 'cameras', 'alta', 'Câmeras do estoque sem gravar desde ontem.', 'fechado', 'rafael.ti@empresa.local', 60 * 80, 200, null],
+  ['patricia@empresa.local', 'computador_nao_liga', 'alta', 'Notebook não liga após queda de energia.', 'fechado', 'ana.ti@empresa.local', 60 * 110, 240, 'PAT-1008'],
+  ['lucas@empresa.local', 'outros', 'baixa', 'Solicito um segundo monitor.', 'fechado', 'rafael.ti@empresa.local', 60 * 140, 900, 'PAT-1009'],
+  ['juliana@empresa.local', 'impressora', 'baixa', 'Impressora colorida com cor desbotada.', 'fechado', 'pedro.ti@empresa.local', 60 * 190, 400, null],
+  ['bruno@empresa.local', 'internet', 'alta', 'Coletores de dados sem conexão no galpão.', 'fechado', 'pedro.ti@empresa.local', 60 * 220, 75, 'PAT-1010'],
+  ['carlos@empresa.local', 'sistema', 'media', 'Sistema de ponto não abre.', 'fechado', 'rafael.ti@empresa.local', 60 * 260, 50, 'PAT-1011'],
+  ['fernanda@empresa.local', 'email', 'baixa', 'Assinatura de e-mail desconfigurada.', 'fechado', 'ana.ti@empresa.local', 60 * 290, 30, 'PAT-1004'],
 ];
 
 async function popular(db) {
