@@ -196,15 +196,12 @@ async function popular(db) {
   }
 }
 
-async function preparar({ apagar = false } = {}) {
+async function preparar() {
   const db = new pg.Client({ connectionString: config.databaseUrl, options: `-c timezone=${config.timezone}` });
   await db.connect();
   try {
     await db.query(fs.readFileSync(new URL('./schema.sql', import.meta.url), 'utf8'));
     await db.query('BEGIN');
-    if (apagar) {
-      await db.query('TRUNCATE notificacoes, historico, chamados, equipamentos, base_conhecimento, usuarios RESTART IDENTITY CASCADE');
-    }
     await popular(db);
     await db.query('COMMIT');
   } catch (erro) {
@@ -214,9 +211,6 @@ async function preparar({ apagar = false } = {}) {
     await db.end();
   }
 }
-
-/** Apaga tudo e recria os dados de demonstração (usado pelo reset diário). */
-export const resetarBanco = () => preparar({ apagar: true });
 
 // Só executa a configuração quando rodado direto (npm run db:setup), não quando importado pela API.
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

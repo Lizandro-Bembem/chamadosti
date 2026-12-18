@@ -11,7 +11,6 @@ import {
   baseRouter, catalogoRouter, equipamentosRouter, notificacoesRouter, usuariosRouter,
 } from './routes/cadastros.js';
 import { iniciarMonitorSla } from './sla.js';
-import { resetarBanco } from './setup.js';
 
 const app = express();
 app.disable('x-powered-by');
@@ -28,14 +27,6 @@ app.use('/api/equipamentos', autenticar, equipamentosRouter);
 app.use('/api/base-conhecimento', autenticar, baseRouter);
 app.use('/api/usuarios', autenticar, usuariosRouter);
 app.use('/api/notificacoes', autenticar, notificacoesRouter);
-
-// Chamado pelo Vercel Cron uma vez por dia (vercel.json): volta o banco para os dados de demonstração.
-app.get('/api/reset', async (req, res) => {
-  const segredo = process.env.CRON_SECRET;
-  if (!segredo || req.headers.authorization !== `Bearer ${segredo}`) return res.status(401).json({ erro: 'Não autorizado.' });
-  await resetarBanco();
-  res.json({ ok: true });
-});
 
 app.use('/api',(req, res) => res.status(404).json({ erro: 'Rota não encontrada.' }));
 
