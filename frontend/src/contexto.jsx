@@ -36,8 +36,8 @@ export function AppProvider({ children }) {
     return () => window.removeEventListener('sessao-expirada', expirou);
   }, [iniciar]);
 
-  const entrar = useCallback(async (email, senha) => {
-    const { token } = await api('/auth/login', { method: 'POST', body: { email, senha } });
+  const entrar = useCallback(async () => {
+    const { token } = await api('/auth/entrar', { method: 'POST' });
     sessao.set(token);
     setCarregando(true);
     const erro = await iniciar();

@@ -11,7 +11,7 @@ Help Desk interno para a equipe de TI: abertura de chamados com **assistente int
 | Front-end | React 19 + Tailwind CSS 4 (Vite) + Recharts |
 | Back-end | Node.js (Express 5) |
 | Banco de dados | PostgreSQL |
-| Autenticação | Login próprio (JWT) com perfis Usuário, Técnico e Administrador |
+| Acesso | Sem login: o botão **Entrar** abre o sistema como Administrador (token JWT) |
 
 ## Como rodar
 
@@ -43,17 +43,11 @@ npm run build   # compila o front-end em frontend/dist
 npm start       # a API passa a servir o sistema em http://localhost:3333
 ```
 
-## Acessos de demonstração
+## Acesso
 
-| Perfil | E-mail | Senha |
-|---|---|---|
-| Administrador | admin@empresa.local | admin123 |
-| Técnico | ana.ti@empresa.local | 123456 |
-| Técnico | pedro.ti@empresa.local | 123456 |
-| Usuário | joao@empresa.local | 123456 |
-| Usuário | maria@empresa.local | 123456 |
+Não há login nem cadastro de senha: a tela inicial tem só o botão **Entrar**, que abre o sistema como o primeiro administrador ativo (`admin@empresa.local`, criado pelo `npm run db:setup`).
 
-> Troque essas senhas (menu do usuário → *Trocar senha*) ou rode o setup com `--sem-demo` antes de usar de verdade.
+> Por isso, não exponha o sistema com dados reais em rede aberta.
 
 ## Funcionalidades
 

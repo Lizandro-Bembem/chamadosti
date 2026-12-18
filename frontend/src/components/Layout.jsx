@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useApp } from '../contexto.jsx';
 import Notificacoes from './Notificacoes.jsx';
-import TrocarSenha from './TrocarSenha.jsx';
 import Icone from './Icone.jsx';
 
 const PERFIS = { usuario: 'Usuário', tecnico: 'Técnico', admin: 'Administrador' };
@@ -42,7 +41,6 @@ export default function Layout() {
   const app = useApp();
   const { usuario, sair } = app;
   const [menuUsuario, setMenuUsuario] = useState(false);
-  const [trocarSenha, setTrocarSenha] = useState(false);
   const local = useLocation();
   const itens = menu(app);
 
@@ -87,10 +85,6 @@ export default function Layout() {
                       <p className="text-sm font-semibold">{usuario.nome}</p>
                       <p className="truncate text-xs text-texto-suave">{usuario.email}</p>
                     </div>
-                    <button type="button" className="block w-full px-4 py-2.5 text-left text-sm hover:bg-superficie"
-                      onClick={() => { setMenuUsuario(false); setTrocarSenha(true); }}>
-                      Trocar senha
-                    </button>
                     <button type="button" className="block w-full px-4 py-2.5 text-left text-sm text-red-700 hover:bg-red-50" onClick={sair}>
                       Sair
                     </button>
@@ -117,8 +111,6 @@ export default function Layout() {
           <Outlet />
         </main>
       </div>
-
-      <TrocarSenha aberto={trocarSenha} onFechar={() => setTrocarSenha(false)} />
     </div>
   );
 }

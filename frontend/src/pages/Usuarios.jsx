@@ -15,7 +15,7 @@ function FormUsuario({ inicial, onSalvo, onCancelar }) {
   const novo = !inicial?.id;
   const [form, setForm] = useState({
     nome: inicial?.nome ?? '', email: inicial?.email ?? '', perfil: inicial?.perfil ?? 'usuario',
-    setor: inicial?.setor ?? '', ramal: inicial?.ramal ?? '', ativo: inicial?.ativo ?? true, senha: '',
+    setor: inicial?.setor ?? '', ramal: inicial?.ramal ?? '', ativo: inicial?.ativo ?? true,
   });
   const [erro, setErro] = useState('');
   const [salvando, setSalvando] = useState(false);
@@ -47,9 +47,6 @@ function FormUsuario({ inicial, onSalvo, onCancelar }) {
           <datalist id="setores-usuario">{catalogo.setores.map((s) => <option key={s} value={s} />)}</datalist>
         </Campo>
         <Campo rotulo="Ramal"><input className="campo" value={form.ramal} onChange={set('ramal')} maxLength={20} /></Campo>
-        <Campo rotulo={novo ? 'Senha *' : 'Nova senha'} dica={novo ? 'Mínimo de 6 caracteres.' : 'Deixe em branco para manter a atual.'} className="sm:col-span-2">
-          <input type="password" className="campo" value={form.senha} onChange={set('senha')} required={novo} minLength={6} autoComplete="new-password" />
-        </Campo>
       </div>
       <fieldset>
         <legend className="rotulo">Perfil</legend>
@@ -65,7 +62,7 @@ function FormUsuario({ inicial, onSalvo, onCancelar }) {
       </fieldset>
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" className="size-4 accent-primaria" checked={form.ativo} onChange={set('ativo')} />
-        Usuário ativo (pode fazer login)
+        Usuário ativo
       </label>
       <div className="flex justify-end gap-2 border-t border-borda pt-4">
         <button type="button" className="btn-secundario" onClick={onCancelar}>Cancelar</button>

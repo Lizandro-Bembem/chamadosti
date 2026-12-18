@@ -1,5 +1,4 @@
 import { Router } from 'express';
-import bcrypt from 'bcryptjs';
 import { query } from '../db.js';
 import { HttpError, ehEquipeTI, exigirEquipeTI, exigirPerfil } from '../auth.js';
 import { CATEGORIAS, PRIORIDADES, SETORES_PADRAO, STATUS, categoriaPorId } from '../catalogo.js';
@@ -167,7 +166,7 @@ export const usuariosRouter = Router();
 const PERFIS = ['usuario', 'tecnico', 'admin'];
 const COLUNAS_USUARIO = 'id, nome, email, perfil, setor, ramal, ativo, criado_em';
 
-function dadosUsuario(body = {}, { novo }) {
+function dadosUsuario(body = {}) {
   const d = {
     nome: texto(body.nome, 120),
     email: texto(body.email, 160).toLowerCase(),
@@ -175,11 +174,9 @@ function dadosUsuario(body = {}, { novo }) {
     setor: texto(body.setor, 80) || null,
     ramal: texto(body.ramal, 20) || null,
     ativo: body.ativo !== false,
-    senha: typeof body.senha === 'string' ? body.senha : '',
   };
   if (!d.nome || !d.email) throw new HttpError(400, 'Nome e e-mail são obrigatórios.');
   if (!PERFIS.includes(d.perfil)) throw new HttpError(400, 'Perfil inválido.');
-  if ((novo || d.senha) && d.senha.length < 6) throw new HttpError(400, 'A senha precisa ter pelo menos 6 caracteres.');
   return d;
 }
 
@@ -195,26 +192,26 @@ usuariosRouter.get('/', exigirPerfil('admin'), async (req, res) => {
 });
 
 usuariosRouter.post('/', exigirPerfil('admin'), async (req, res) => {
-  const d = dadosUsuario(req.body, { novo: true });
+  const d = dadosUsuario(req.body);
   const { rows } = await query(
+    // Sistema sem login: senha_hash fica vazio (coluna obrigatória no schema).
     `INSERT INTO usuarios (nome, email, senha_hash, perfil, setor, ramal, ativo)
-     VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING ${COLUNAS_USUARIO}`,
-    [d.nome, d.email, await bcrypt.hash(d.senha, 10), d.perfil, d.setor, d.ramal, d.ativo],
+     VALUES ($1, $2, '', $3, $4, $5, $6) RETURNING ${COLUNAS_USUARIO}`,
+    [d.nome, d.email, d.perfil, d.setor, d.ramal, d.ativo],
   );
   res.status(201).json(rows[0]);
 });
 
 usuariosRouter.put('/:id', exigirPerfil('admin'), async (req, res) => {
   const id = idValido(req.params.id);
-  const d = dadosUsuario(req.body, { novo: false });
+  const d = dadosUsuario(req.body);
   if (id === req.usuario.id && (d.perfil !== 'admin' || !d.ativo)) {
     throw new HttpError(400, 'Você não pode remover o seu próprio acesso de administrador.');
   }
   const { rows } = await query(
-    `UPDATE usuarios SET nome = $2, email = $3, perfil = $4, setor = $5, ramal = $6, ativo = $7,
-            senha_hash = COALESCE($8, senha_hash)
+    `UPDATE usuarios SET nome = $2, email = $3, perfil = $4, setor = $5, ramal = $6, ativo = $7
       WHERE id = $1 RETURNING ${COLUNAS_USUARIO}`,
-    [id, d.nome, d.email, d.perfil, d.setor, d.ramal, d.ativo, d.senha ? await bcrypt.hash(d.senha, 10) : null],
+    [id, d.nome, d.email, d.perfil, d.setor, d.ramal, d.ativo],
   );
   if (!rows[0]) throw new HttpError(404, 'Usuário não encontrado.');
   res.json(rows[0]);

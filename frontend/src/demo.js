@@ -29,7 +29,7 @@ export function demo(caminho, { method = 'GET', body } = {}) {
     if (rota in dados) return structuredClone(dados[rota]);
     throw new Error('Não encontrado no modo demonstração.');
   }
-  if (rota === '/auth/login') return { token: 'demo' };
+  if (rota === '/auth/entrar') return { token: 'demo' };
   if (rota === '/chamados/assistente') return avaliarAssistente(body?.categoria, body?.respostas);
   if (rota.startsWith('/notificacoes')) return null;
   throw new Error(AVISO);

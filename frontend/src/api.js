@@ -39,7 +39,7 @@ export async function api(caminho, { method = 'GET', body, form } = {}) {
   }
   if (!resposta.headers.get('content-type')?.includes('application/json') && resposta.status !== 204) return usarDemo();
 
-  if (resposta.status === 401 && caminho !== '/auth/login') {
+  if (resposta.status === 401 && caminho !== '/auth/entrar') {
     sessao.limpar();
     window.dispatchEvent(new Event('sessao-expirada'));
   }

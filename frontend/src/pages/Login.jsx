@@ -14,8 +14,7 @@ export default function Login() {
     setErro('');
     setEnviando(true);
     try {
-      // Acesso direto com o administrador padrão criado por `npm run db:setup`.
-      await entrar('admin@empresa.local', 'admin123');
+      await entrar();
     } catch (err) {
       setErro(err.message);
       setEnviando(false);

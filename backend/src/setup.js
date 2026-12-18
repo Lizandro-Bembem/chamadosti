@@ -192,7 +192,7 @@ export const resetarBanco = () => preparar({ apagar: true });
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   criarBancoSeNecessario()
     .then(() => preparar())
-    .then(() => console.log('Pronto! Acesse com admin@empresa.local / admin123'))
+    .then(() => console.log('Pronto! Rode npm run dev e clique em Entrar.'))
     .catch((erro) => {
       console.error('Falha ao preparar o banco:', erro.message);
       process.exit(1);
